@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA BOTANICALS — Artisan Skincare &amp; Home Rituals | Online Store</title>
+  <meta name="description" content="Small-batch botanical skincare, hand-poured stoneware candles, and luxury gift rituals. Custom WordPress & WooCommerce storefront demo." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream:     #faf7f2;
+      --bg-sand:      #f2ece3;
+      --bg-white:     #ffffff;
+      --ink-900:      #1c2420;
+      --ink-700:      #39443e;
+      --ink-500:      #67736c;
+      --ink-300:      #a8b0aa;
+      --border-soft:  #e6dfd3;
+      --sage-600:     #445c50;
+      --sage-100:     #eaf0ec;
+      --terra-600:    #8f5b3c;
+      --terra-100:    #f6ebe4;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-sm:  8px;
+      --radius-md:  14px;
+      --radius-lg:  20px;
+      --radius-pill: 9999px;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); background: var(--bg-cream); color: var(--ink-900); -webkit-font-smoothing: antialiased; }
+    body { min-height: 100vh; overflow-x: hidden; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: 1.5rem; }
+    .font-serif { font-family: var(--font-serif); }
+
+    /* Announcement bar */
+    .announcement {
+      background: var(--ink-900);
+      color: #f4efe6;
+      text-align: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      padding: 0.58rem 1rem;
+    }
+    .announcement strong { color: #e2c59a; font-weight: 600; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-main {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-900);
+    }
+    .brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terra-600);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-700);
+    }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+    .nav-links a:hover { color: var(--terra-600); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      padding: 0.55rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--ink-900); }
+    .cart-btn {
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: #fff;
+    }
+    .cart-btn:hover { background: var(--sage-600); border-color: var(--sage-600); }
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding-inline: 5px;
+      border-radius: 999px;
+      background: var(--terra-600);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.85rem 1.85rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .btn-dark { background: var(--ink-900); color: #fff; }
+    .btn-dark:hover { background: var(--sage-600); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border-color: var(--ink-900); color: var(--ink-900); }
+    .btn-outline:hover { background: var(--ink-900); color: #fff; }
+    .btn-sm { padding: 0.55rem 1.15rem; font-size: 0.8rem; }
+
+    /* Hero */
+    .hero {
+      padding-block: 2.5rem 4.5rem;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: 0.95fr 1.05fr; gap: 4rem; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--terra-600);
+    }
+    .hero h1 {
+      margin-top: 1rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 5.5vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--ink-900);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage-600);
+      font-weight: 500;
+    }
+    .hero p {
+      margin-top: 1.25rem;
+      font-size: 1.02rem;
+      color: var(--ink-500);
+      max-width: 34rem;
+    }
+    .hero-ctas {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .hero-meta {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .hero-meta strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--ink-900);
+    }
+    .hero-meta span { font-size: 0.76rem; color: var(--ink-500); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-sand);
+      box-shadow: 0 30px 60px -25px rgba(28, 36, 32, 0.22);
+      aspect-ratio: 16 / 11;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .hero-visual:hover img { transform: scale(1.03); }
+    .hero-float-badge {
+      position: absolute;
+      left: 1.25rem;
+      bottom: 1.25rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.15rem;
+      box-shadow: 0 12px 28px rgba(28, 36, 32, 0.14);
+    }
+    .hero-float-badge small {
+      display: block;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra-600);
+      font-weight: 600;
+    }
+    .hero-float-badge strong {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink-900);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      border-block: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      padding-block: 1.25rem;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-700);
+      font-weight: 500;
+    }
+    @media (min-width: 780px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    /* Shop Catalog */
+    .section { padding-block: 4.5rem; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-top: 0.45rem;
+    }
+
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cat-pill {
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-pill:hover { border-color: var(--ink-900); }
+    .cat-pill.active { background: var(--ink-900); border-color: var(--ink-900); color: #fff; }
+
+    .control-right { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .field-input {
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      padding: 0.52rem 1rem;
+      font-size: 0.84rem;
+      color: var(--ink-900);
+    }
+    .field-input:focus { outline: none; border-color: var(--sage-600); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+    .product-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 45px -24px rgba(28, 36, 32, 0.24);
+    }
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-sand);
+      overflow: hidden;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+    .product-card:hover .product-media img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-900);
+    }
+    .quick-view-btn {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: rgba(28, 36, 32, 0.84);
+      color: #fff;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+    .product-card:hover .quick-view-btn { opacity: 1; transform: translateY(0); }
+
+    .product-body {
+      padding: 1.2rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.45rem;
+    }
+    .product-cat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--ink-500);
+    }
+    .stars { color: var(--terra-600); letter-spacing: 0.04em; }
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-900);
+      line-height: 1.15;
+    }
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--ink-500);
+      flex: 1;
+    }
+    .variant-row {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+    .variant-chip {
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+    .variant-chip.active {
+      border-color: var(--ink-900);
+      background: var(--ink-900);
+      color: #fff;
+    }
+    .product-foot {
+      margin-top: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .price-tag {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-900);
+    }
+
+    /* Brand Craft Section */
+    .craft-section {
+      background: var(--bg-sand);
+      border-block: 1px solid var(--border-soft);
+    }
+    .craft-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 880px) { .craft-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+    .craft-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 24px 50px -22px rgba(28, 36, 32, 0.2);
+    }
+    .craft-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 820px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+    }
+    .review-card p { margin-top: 0.85rem; font-size: 0.92rem; color: var(--ink-700); }
+    .review-author { margin-top: 1.15rem; font-size: 0.78rem; font-weight: 600; color: var(--ink-900); }
+
+    /* Slide-out Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(28, 36, 32, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .cart-drawer {
+      width: min(440px, 100vw);
+      height: 100%;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.18);
+    }
+    .drawer-head {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h2 { font-family: var(--font-serif); font-size: 1.5rem; }
+    .close-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-soft);
+      background: var(--bg-cream); cursor: pointer; font-size: 0.95rem;
+    }
+
+    .shipping-bar-wrap {
+      padding: 0.85rem 1.5rem;
+      background: var(--sage-100);
+      font-size: 0.78rem;
+      color: var(--ink-700);
+    }
+    .shipping-track {
+      margin-top: 0.45rem;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(68, 92, 80, 0.18);
+      overflow: hidden;
+    }
+    .shipping-fill {
+      height: 100%;
+      background: var(--sage-600);
+      transition: width 0.35s ease;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 0.9rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .cart-item img {
+      width: 72px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--bg-sand);
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 28px; height: 26px; border: none; background: var(--bg-cream); cursor: pointer; font-weight: 600;
+    }
+    .qty-stepper span { padding-inline: 0.65rem; font-size: 0.82rem; font-weight: 600; }
+
+    .drawer-foot {
+      padding: 1.15rem 1.5rem 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .promo-row { display: flex; gap: 0.45rem; }
+    .promo-row input { flex: 1; border-radius: 8px; border: 1px solid var(--border-soft); padding: 0.5rem 0.75rem; font-size: 0.82rem; background: #fff; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--ink-700); }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 600; color: var(--ink-900); padding-top: 0.5rem; border-top: 1px solid var(--border-soft); }
+
+    /* Modals (Quick View & Checkout) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(28, 36, 32, 0.55); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
+      background: var(--bg-white); border-radius: var(--radius-lg); padding: 1.75rem;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+    }
+    .qv-grid { display: grid; gap: 1.5rem; align-items: center; }
+    @media (min-width: 640px) { .qv-grid { grid-template-columns: 0.95fr 1.05fr; } }
+
+    .form-grid-2 { display: grid; gap: 0.85rem; }
+    @media (min-width: 560px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+    .f-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .f-group label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-500); }
+    .f-group input, .f-group select { border-radius: 8px; border: 1px solid var(--border-soft); padding: 0.65rem 0.85rem; font-size: 0.88rem; background: var(--bg-cream); }
+
+    /* Footer */
+    footer {
+      background: var(--ink-900);
+      color: #d7d2c8;
+      padding-block: 3.5rem 2.25rem;
+    }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .wp-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.85rem; font-size: 0.74rem; color: #e2c59a;
+    }
+
+    .toast {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translate(-50%, 140%);
+      z-index: 300; background: var(--ink-900); color: #fff; padding: 0.75rem 1.35rem;
+      border-radius: 999px; font-size: 0.84rem; opacity: 0; transition: all 0.25s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">
+    Complimentary Express Shipping on orders over <strong>€75</strong> &nbsp;•&nbsp; Use code <strong>WELCOME10</strong> for 10% off your first ritual
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-main">Aura Botanicals</span>
+        <span class="brand-sub">Artisan Skincare &amp; Home</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#shop">Shop All</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn cart-btn" id="openCartBtn" aria-label="Open shopping bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="cart-count" id="navCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Small-Batch Mediterranean Apothecary</span>
+        <h1>Pure Botanicals.<br /><em>Everyday Rituals.</em></h1>
+        <p>Cold-pressed plant serums, hand-poured stoneware candles, and minimalist skincare crafted in small numbered batches for calm, radiant living.</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-dark">Shop Bestsellers →</a>
+          <a href="#craft" class="btn btn-outline">Explore Ingredients</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>100%</strong><span>Plant-derived actives</span></div>
+          <div><strong>4.9 ★</strong><span>2,400+ verified reviews</span></div>
+          <div><strong>48h</strong><span>EU express dispatch</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="./assets/hero-shop.jpg" alt="Aura Botanicals amber serum bottles and stoneware candle on travertine counter" />
+        <div class="hero-float-badge">
+          <small>Signature Collection</small>
+          <strong>Autumn Apothecary Edit</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div>✦ Cold-Pressed Organic Oils</div>
+      <div>✦ Hand-Poured Ceramic Vessels</div>
+      <div>✦ Carbon-Neutral EU Delivery</div>
+      <div>✦ WordPress &amp; WooCommerce Ready</div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Online Store</span>
+            <h2 class="section-title">Curated Essentials</h2>
+          </div>
+          <p style="color: var(--ink-500); max-width: 26rem; font-size: 0.92rem;">
+            Select a size, preview product notes, or add directly to your bag. Free express shipping unlocks automatically at €75.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="cat-pills" id="categoryFilter">
+            <button type="button" class="cat-pill active" data-cat="all">All Products</button>
+            <button type="button" class="cat-pill" data-cat="Skincare">Skincare</button>
+            <button type="button" class="cat-pill" data-cat="Home Fragrance">Home Fragrance</button>
+            <button type="button" class="cat-pill" data-cat="Gift Sets">Gift Sets</button>
+          </div>
+
+          <div class="control-right">
+            <input type="search" id="shopSearch" class="field-input" placeholder="Search serums, candles..." aria-label="Search products" />
+            <select id="shopSort" class="field-input" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section craft-section" id="craft">
+      <div class="container craft-grid">
+        <div class="craft-img">
+          <img src="./assets/prod-candle.jpg" alt="Hand-poured ceramic candle in morning studio light" />
+        </div>
+        <div>
+          <span class="eyebrow">Our Craft</span>
+          <h2 class="section-title">Slow formulation, zero fillers.</h2>
+          <p style="margin-top: 1.15rem; color: var(--ink-700);">
+            Every bottle of Aura Botanicals is cold-blended in small batches using Mediterranean immortelle, cold-pressed rosehip, and organic olive squalane. Our ceramic vessels are wheel-thrown by local artisans and designed to be reused long after the final burn.
+          </p>
+          <div style="margin-top: 1.75rem;">
+            <a href="#shop" class="btn btn-dark btn-sm">Browse the Collection →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Customer Stories</span>
+            <h2 class="section-title">Loved across Europe</h2>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“The Immortelle Glow Serum completely replaced three steps in my evening routine. Packaging feels like a five-star spa.”</p>
+            <div class="review-author">Clara M. — Munich · Verified Buyer</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Cedar &amp; Fig ceramic candle fills the whole living room gently without being overpowering. Ordered two more as gifts.”</p>
+            <div class="review-author">Luka T. — Ljubljana · Verified Buyer</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Fast delivery, effortless mobile checkout, and the Barrier Cream works wonders in dry winter weather.”</p>
+            <div class="review-author">Sophie H. — London · Verified Buyer</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="font-serif" style="font-size: 1.45rem; letter-spacing: 0.12em; color: #fff;">AURA BOTANICALS</div>
+        <p style="font-size: 0.8rem; margin-top: 0.35rem; color: #a8b0aa;">© 2026 Aura Botanicals Studio. Interactive E-Commerce Storefront Demo.</p>
+      </div>
+      <span class="wp-badge">✦ Custom WordPress / WooCommerce Theme Architecture</span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-label="Shopping Bag">
+      <div class="drawer-head">
+        <h2>Your Bag (<span id="drawerCount">0</span>)</h2>
+        <button type="button" class="close-x" id="closeCartBtn" aria-label="Close bag">✕</button>
+      </div>
+
+      <div class="shipping-bar-wrap">
+        <div id="shippingMsg">Add €75 more for complimentary express shipping</div>
+        <div class="shipping-track"><div class="shipping-fill" id="shippingFill" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="cart-items" id="cartItemsList"></div>
+
+      <div class="drawer-foot">
+        <div class="promo-row">
+          <input id="promoInput" type="text" placeholder="Promo code (try WELCOME10)" />
+          <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn" style="border-radius: 8px;">Apply</button>
+        </div>
+        <div class="summary-line"><span>Subtotal</span><span id="cartSubtotal">€0.00</span></div>
+        <div class="summary-line" id="discountRow" style="display: none; color: var(--sage-600);"><span>Discount (WELCOME10)</span><span id="cartDiscount">-€0.00</span></div>
+        <div class="summary-line"><span>Shipping</span><span id="cartShipping">€6.90</span></div>
+        <div class="summary-total"><span>Total</span><span id="cartTotal">€0.00</span></div>
+        <button type="button" class="btn btn-dark" id="openCheckoutBtn" style="width: 100%; margin-top: 0.25rem;">Proceed to Order Summary →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 0.5rem;">
+        <button type="button" class="close-x" id="closeQvBtn">✕</button>
+      </div>
+      <div class="qv-grid" id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation / Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 540px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem;">
+        <h2 class="font-serif" style="font-size: 1.75rem;">Complete Your Order</h2>
+        <button type="button" class="close-x" id="closeCheckoutBtn">✕</button>
+      </div>
+
+      <div id="checkoutSuccess" style="display: none; background: var(--sage-100); border: 1px solid rgba(68,92,80,0.35); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem;">
+        <strong style="color: var(--sage-600); display: block; font-size: 1.05rem;" id="orderConfirmCode">Order Confirmed!</strong>
+        <p style="font-size: 0.88rem; color: var(--ink-700); margin-top: 0.4rem;" id="orderConfirmMsg"></p>
+      </div>
+
+      <form id="checkoutForm" style="display: flex; flex-direction: column; gap: 0.9rem;">
+        <div class="form-grid-2">
+          <div class="f-group">
+            <label for="coName">Full Name *</label>
+            <input id="coName" type="text" placeholder="Elena Novak" required />
+          </div>
+          <div class="f-group">
+            <label for="coEmail">Email *</label>
+            <input id="coEmail" type="email" placeholder="elena@example.com" required />
+          </div>
+        </div>
+        <div class="f-group">
+          <label for="coAddress">Shipping Address *</label>
+          <input id="coAddress" type="text" placeholder="14 Limestone Avenue, Ljubljana" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="f-group">
+            <label for="coCountry">Country *</label>
+            <select id="coCountry">
+              <option>Slovenia</option>
+              <option>Croatia</option>
+              <option>Germany</option>
+              <option>Austria</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="coDelivery">Delivery Method</label>
+            <select id="coDelivery">
+              <option value="standard">Express Courier (2–3 days)</option>
+              <option value="pickup">Studio Pickup (Free)</option>
+            </select>
+          </div>
+        </div>
+        <div style="background: var(--bg-cream); border: 1px solid var(--border-soft); border-radius: 10px; padding: 0.9rem 1rem; display: flex; justify-content: space-between; font-weight: 600;">
+          <span>Order Total</span>
+          <span id="checkoutTotalLabel">€0.00</span>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%;">Place Demo Order →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PRODUCTS = [
+        {
+          id: 'p1',
+          name: 'Immortelle Radiance Serum',
+          category: 'Skincare',
+          badge: 'Bestseller',
+          rating: 4.9,
+          reviews: 412,
+          image: './assets/prod-serum.jpg',
+          desc: 'Cold-pressed Mediterranean immortelle & rosehip botanical facial oil for deep overnight luminosity.',
+          variants: [
+            { label: '30 ml', price: 48 },
+            { label: '50 ml', price: 68 }
+          ]
+        },
+        {
+          id: 'p2',
+          name: 'Cedar & Fig Stoneware Candle',
+          category: 'Home Fragrance',
+          badge: 'Hand-Poured',
+          rating: 4.9,
+          reviews: 289,
+          image: './assets/prod-candle.jpg',
+          desc: 'Wheel-thrown matte ceramic vessel filled with 100% soy wax, wild fig leaf, and warm Atlas cedarwood.',
+          variants: [
+            { label: '220 g', price: 36 },
+            { label: '400 g', price: 54 }
+          ]
+        },
+        {
+          id: 'p3',
+          name: 'Eucalyptus Barrier Cream',
+          category: 'Skincare',
+          badge: 'New',
+          rating: 4.8,
+          reviews: 174,
+          image: './assets/prod-cream.jpg',
+          desc: 'Velvety botanical moisturizer with olive squalane, sea minerals, and soothing steam-distilled eucalyptus.',
+          variants: [
+            { label: '50 ml', price: 42 },
+            { label: '100 ml', price: 66 }
+          ]
+        },
+        {
+          id: 'p4',
+          name: 'Evening Ritual Gift Set',
+          category: 'Gift Sets',
+          badge: 'Save 15%',
+          rating: 5.0,
+          reviews: 156,
+          image: './assets/hero-shop.jpg',
+          desc: 'Our signature trio: Immortelle Serum (30 ml), Cedar & Fig Candle, and linen gift pouch wrapped for gifting.',
+          variants: [
+            { label: 'Full Set', price: 89 }
+          ]
+        },
+        {
+          id: 'p5',
+          name: 'Neroli Botanical Recovery Oil',
+          category: 'Skincare',
+          badge: 'Organic',
+          rating: 4.8,
+          reviews: 203,
+          image: './assets/prod-serum.jpg',
+          desc: 'Lightweight daytime facial elixir infused with bitter orange blossom and cold-pressed jojoba.',
+          variants: [
+            { label: '30 ml', price: 44 },
+            { label: '50 ml', price: 62 }
+          ]
+        },
+        {
+          id: 'p6',
+          name: 'Mineral Sea Salt Soak & Balm',
+          category: 'Gift Sets',
+          badge: 'Limited',
+          rating: 4.9,
+          reviews: 98,
+          image: './assets/prod-cream.jpg',
+          desc: 'Adriatic coarse sea salt paired with our restorative eucalyptus barrier balm for deep evening relaxation.',
+          variants: [
+            { label: 'Duo Box', price: 58 }
+          ]
+        }
+      ];
+
+      const FREE_SHIPPING_THRESHOLD = 75;
+      const SHIPPING_COST = 6.90;
+      const CART_KEY = 'aura_botanicals_cart_v1';
+
+      let cart = [];
+      let selectedVariants = {};
+      let activeCat = 'all';
+      let searchQuery = '';
+      let sortMode = 'featured';
+      let promoApplied = false;
+
+      PRODUCTS.forEach(p => { selectedVariants[p.id] = 0; });
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        if (Array.isArray(saved)) cart = saved;
+      } catch (e) {}
+
+      function saveCart() {
+        try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+      }
+
+      function fmt(n) { return '€' + Number(n).toFixed(2); }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        let list = PRODUCTS.filter(p => {
+          if (activeCat !== 'all' && p.category !== activeCat) return false;
+          if (searchQuery.trim()) {
+            const q = searchQuery.trim().toLowerCase();
+            if (!`${p.name} ${p.category} ${p.desc}`.toLowerCase().includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (sortMode === 'price-asc') list.sort((a, b) => a.variants[0].price - b.variants[0].price);
+        if (sortMode === 'price-desc') list.sort((a, b) => b.variants[0].price - a.variants[0].price);
+        if (sortMode === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+        if (list.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-500);">No products matched your filter.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const vIdx = selectedVariants[p.id] || 0;
+          const v = p.variants[vIdx];
+          return `
+            <article class="product-card">
+              <div class="product-media">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" />
+                <span class="product-badge">${p.badge}</span>
+                <button type="button" class="quick-view-btn js-qv" data-id="${p.id}">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-cat-row">
+                  <span>${p.category}</span>
+                  <span class="stars">★ ${p.rating.toFixed(1)} (${p.reviews})</span>
+                </div>
+                <h3 class="product-name">${p.name}</h3>
+                <p class="product-desc">${p.desc}</p>
+                <div class="variant-row">
+                  ${p.variants.map((item, i) => `
+                    <button type="button" class="variant-chip ${i === vIdx ? 'active' : ''} js-variant" data-id="${p.id}" data-v="${i}">${item.label}</button>
+                  `).join('')}
+                </div>
+                <div class="product-foot">
+                  <span class="price-tag">${fmt(v.price)}</span>
+                  <button type="button" class="btn btn-dark btn-sm js-add-cart" data-id="${p.id}">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function addToCart(productId, variantIdx) {
+        const p = PRODUCTS.find(x => x.id === productId);
+        if (!p) return;
+        const v = p.variants[variantIdx ?? (selectedVariants[p.id] || 0)];
+        const key = `${p.id}_${v.label}`;
+        const existing = cart.find(i => i.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, id: p.id, name: p.name, variant: v.label, price: v.price, image: p.image, qty: 1 });
+        saveCart();
+        renderCart();
+        showToast(`Added ${p.name} (${v.label}) to bag`);
+      }
+
+      function calcTotals() {
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const discount = promoApplied ? subtotal * 0.1 : 0;
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const shipping = (cart.length === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_COST;
+        return { subtotal, discount, shipping, total: afterDiscount + shipping, afterDiscount };
+      }
+
+      function renderCart() {
+        const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('navCartCount').textContent = totalItems;
+        document.getElementById('drawerCount').textContent = totalItems;
+
+        const { subtotal, discount, shipping, total, afterDiscount } = calcTotals();
+        const pct = Math.min(100, Math.round((afterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
+        document.getElementById('shippingFill').style.width = pct + '%';
+        document.getElementById('shippingMsg').innerHTML = afterDiscount >= FREE_SHIPPING_THRESHOLD
+          ? '<strong>✦ You unlocked complimentary express shipping!</strong>'
+          : `Add <strong>${fmt(FREE_SHIPPING_THRESHOLD - afterDiscount)}</strong> more for complimentary express shipping`;
+
+        const listEl = document.getElementById('cartItemsList');
+        if (cart.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center;padding:3rem 1rem;color:var(--ink-500);">Your bag is empty.<br/><small>Add a serum or stoneware candle to test the cart.</small></div>';
+        } else {
+          listEl.innerHTML = cart.map(item => `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}" />
+              <div style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+                    <strong style="font-size:0.92rem;">${item.name}</strong>
+                    <strong style="font-size:0.9rem;">${fmt(item.price * item.qty)}</strong>
+                  </div>
+                  <div style="font-size:0.76rem;color:var(--ink-500);">${item.variant}</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.5rem;">
+                  <div class="qty-stepper">
+                    <button type="button" class="js-qty" data-key="${item.key}" data-delta="-1">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" class="js-qty" data-key="${item.key}" data-delta="1">+</button>
+                  </div>
+                  <button type="button" class="js-remove" data-key="${item.key}" style="background:none;border:none;font-size:0.76rem;color:var(--ink-500);cursor:pointer;text-decoration:underline;">Remove</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+        document.getElementById('discountRow').style.display = promoApplied ? 'flex' : 'none';
+        document.getElementById('cartDiscount').textContent = '-' + fmt(discount);
+        document.getElementById('cartShipping').textContent = shipping === 0 ? 'Free' : fmt(shipping);
+        document.getElementById('cartTotal').textContent = fmt(total);
+        document.getElementById('checkoutTotalLabel').textContent = fmt(total);
+        document.getElementById('openCheckoutBtn').disabled = cart.length === 0;
+      }
+
+      /* Events */
+      document.getElementById('categoryFilter').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderProducts();
+      });
+      document.getElementById('shopSearch').addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
+      document.getElementById('shopSort').addEventListener('change', (e) => { sortMode = e.target.value; renderProducts(); });
+
+      document.getElementById('productsGrid').addEventListener('click', (e) => {
+        const vBtn = e.target.closest('.js-variant');
+        if (vBtn) {
+          selectedVariants[vBtn.dataset.id] = Number(vBtn.dataset.v);
+          renderProducts();
+          return;
+        }
+        const addBtn = e.target.closest('.js-add-cart');
+        if (addBtn) {
+          addToCart(addBtn.dataset.id);
+          return;
+        }
+        const qvBtn = e.target.closest('.js-qv');
+        if (qvBtn) {
+          const p = PRODUCTS.find(x => x.id === qvBtn.dataset.id);
+          if (!p) return;
+          const v = p.variants[selectedVariants[p.id] || 0];
+          document.getElementById('quickViewBody').innerHTML = `
+            <img src="${p.image}" alt="${p.name}" style="border-radius:12px;width:100%;aspect-ratio:4/5;object-fit:cover;" />
+            <div>
+              <span class="eyebrow">${p.category}</span>
+              <h2 class="font-serif" style="font-size:2rem;margin-top:0.35rem;line-height:1.1;">${p.name}</h2>
+              <div class="stars" style="margin-top:0.4rem;">★★★★★ ${p.rating} (${p.reviews} reviews)</div>
+              <p style="margin-top:0.9rem;color:var(--ink-700);font-size:0.92rem;">${p.desc}</p>
+              <div style="margin-top:1.15rem;font-family:var(--font-serif);font-size:1.85rem;font-weight:600;">${fmt(v.price)} <small style="font-family:var(--font-sans);font-size:0.8rem;color:var(--ink-500);">(${v.label})</small></div>
+              <button type="button" class="btn btn-dark" id="qvAddBtn" style="width:100%;margin-top:1.25rem;">Add to Bag — ${fmt(v.price)}</button>
+            </div>
+          `;
+          document.getElementById('quickViewModal').classList.add('open');
+          document.getElementById('qvAddBtn').addEventListener('click', () => {
+            addToCart(p.id);
+            document.getElementById('quickViewModal').classList.remove('open');
+            document.getElementById('cartBackdrop').classList.add('open');
+          });
+        }
+      });
+
+      const cartBackdrop = document.getElementById('cartBackdrop');
+      document.getElementById('openCartBtn').addEventListener('click', () => cartBackdrop.classList.add('open'));
+      document.getElementById('closeCartBtn').addEventListener('click', () => cartBackdrop.classList.remove('open'));
+      cartBackdrop.addEventListener('click', (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove('open'); });
+
+      document.getElementById('cartItemsList').addEventListener('click', (e) => {
+        const qBtn = e.target.closest('.js-qty');
+        if (qBtn) {
+          const item = cart.find(i => i.key === qBtn.dataset.key);
+          if (!item) return;
+          item.qty += Number(qBtn.dataset.delta);
+          if (item.qty <= 0) cart = cart.filter(i => i.key !== item.key);
+          saveCart();
+          renderCart();
+          return;
+        }
+        const rmBtn = e.target.closest('.js-remove');
+        if (rmBtn) {
+          cart = cart.filter(i => i.key !== rmBtn.dataset.key);
+          saveCart();
+          renderCart();
+        }
+      });
+
+      document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        if (code === 'WELCOME10') {
+          promoApplied = true;
+          renderCart();
+          showToast('Promo code WELCOME10 applied (10% off)!');
+        } else {
+          showToast('Try promo code WELCOME10 for 10% off.');
+        }
+      });
+
+      const checkoutModal = document.getElementById('checkoutModal');
+      document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+        cartBackdrop.classList.remove('open');
+        document.getElementById('checkoutSuccess').style.display = 'none';
+        document.getElementById('checkoutForm').style.display = 'flex';
+        checkoutModal.classList.add('open');
+      });
+      document.getElementById('closeCheckoutBtn').addEventListener('click', () => checkoutModal.classList.remove('open'));
+      document.getElementById('closeQvBtn').addEventListener('click', () => document.getElementById('quickViewModal').classList.remove('open'));
+
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = 'AURA-' + Math.floor(10000 + Math.random() * 90000);
+        const name = document.getElementById('coName').value.trim();
+        const email = document.getElementById('coEmail').value.trim();
+        const { total } = calcTotals();
+        document.getElementById('orderConfirmCode').textContent = `Order #${code} Confirmed!`;
+        document.getElementById('orderConfirmMsg').textContent = `Thank you, ${name}! Your demo order (${fmt(total)}) has been logged for ${email}.`;
+        document.getElementById('checkoutSuccess').style.display = 'block';
+        document.getElementById('checkoutForm').style.display = 'none';
+        cart = [];
+        promoApplied = false;
+        saveCart();
+        renderCart();
+        showToast(`Demo order #${code} placed!`);
+      });
+
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
